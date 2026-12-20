@@ -1,0 +1,17 @@
+{
+  "_comment": "Public data for each brokerage ETF, from the issuer's fund page: official name and country exposure. Update weights when you refresh the snapshot. Weights in percent; anything not listed falls into Rest of world.",
+  "funds": {
+    "GGBL:ASX": {
+      "name": "Betashares Wealth Builder Global Shares Geared (30-40% LVR) Complex ETF",
+      "asAt": "2026-10-30",
+      "source": "https://www.betashares.com.au/fund/global-shares-geared-etf/",
+      "weights": { "us": 73.9, "au": 0, "jp": 6.7 }
+    },
+    "GHHF:ASX": {
+      "name": "Betashares Wealth Builder Diversified All Growth Geared (30-40% LVR) Complex ETF",
+      "asAt": "2026-11-30",
+      "source": "https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/",
+      "weights": { "us": 40.5, "au": 37.6, "jp": 3.6 }
+    }
+  }
+}

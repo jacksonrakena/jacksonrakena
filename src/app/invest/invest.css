@@ -1,0 +1,187 @@
+/*
+ * Validated categorical slots, stepped per mode.
+ * Categories use slots 1-4 in order (blue, orange, aqua, yellow).
+ * Regions use slots 7, 6, 5 (violet, green, magenta) with neutral gray for "Rest of world",
+ * so they never share a colour with a category.
+ */
+:root {
+  --invest-brokerage: #257de0;
+  --invest-super: #f47230;
+  --invest-rsu: #00b894;
+  --invest-cash: #f2a600;
+  --invest-region-us: #6a4ce2;
+  --invest-region-au: #008a17;
+  --invest-region-jp: #ee7fac;
+  --invest-region-row: var(--gray-8);
+}
+.dark {
+  --invest-brokerage: #338ced;
+  --invest-super: #e76624;
+  --invest-rsu: #00a888;
+  --invest-cash: #d28e05;
+  --invest-region-us: #9887ef;
+  --invest-region-au: #0aac23;
+  --invest-region-jp: #e24d8b;
+}
+
+.invest-brokerage { --c: var(--invest-brokerage); }
+.invest-super { --c: var(--invest-super); }
+.invest-cash { --c: var(--invest-cash); }
+.invest-region-us { --c: var(--invest-region-us); }
+.invest-region-au { --c: var(--invest-region-au); }
+.invest-region-jp { --c: var(--invest-region-jp); }
+.invest-region-row { --c: var(--invest-region-row); }
+/* Unvested: hatched, because it isn't owned yet. */
+.invest-rsu {
+  --c: var(--invest-rsu);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--color-background) 55%, transparent) 3px 5px
+  );
+}
+
+.invest-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  width: 100%;
+}
+.invest-segment {
+  background-color: var(--c);
+  min-width: 4px;
+}
+.invest-segment:first-child { border-radius: 4px 0 0 4px; }
+.invest-segment:last-child { border-radius: 0 4px 4px 0; }
+
+.invest-swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--c);
+}
+
+.invest-group-row {
+  background-color: var(--gray-a2);
+}
+
+.invest-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--gray-12);
+}
+.invest-details > summary::marker {
+  color: var(--gray-10);
+}
+
+.invest-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.invest-toc .invest-toc {
+  padding-left: var(--space-4);
+  margin-top: var(--space-1);
+}
+.invest-toc-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* Keep jumped-to headings clear of the top edge. */
+.invest-section {
+  scroll-margin-top: var(--space-6);
+}
+
+.invest-footnotes {
+  margin: calc(-1 * var(--space-4)) 0 0;
+  padding: var(--space-3) 0 0 var(--space-4);
+  border-top: 1px solid var(--gray-a5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--gray-11);
+  font-size: var(--font-size-1);
+}
+.invest-footnotes > li {
+  scroll-margin-top: var(--space-6);
+}
+.invest-footnotes > li::marker {
+  color: var(--gray-10);
+}
+
+.invest-cite {
+  line-height: 0;
+  margin-left: 1px;
+}
+.invest-cite a {
+  scroll-margin-top: var(--space-6);
+}
+.invest-sources {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.invest-sources > li {
+  scroll-margin-top: var(--space-6);
+}
+.invest-sources > li::marker {
+  color: var(--gray-10);
+  font-size: var(--font-size-2);
+}
+.invest-sources > li:target {
+  background-color: var(--accent-a3);
+  border-radius: var(--radius-1);
+}
+
+/* Section writing: wrap each paragraph in <p>...</p>. */
+.invest-section-body > p {
+  margin: 0;
+}
+.invest-section-body > p + p {
+  margin-top: var(--space-3);
+}
+
+/*
+ * Prose: the intro and the commentary sections. Data (bars, tables, lists) stays in the UI font.
+ * Lines capped near 65 characters, 17px Charter with generous leading.
+ */
+.invest-prose {
+  max-width: 65ch;
+  /* Charter where installed (macOS, iOS), then the closest system serifs elsewhere. */
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--gray-12);
+}
+.invest-prose p {
+  font-size: inherit;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.invest-intro > p:first-child {
+  font-size: 1.1875rem;
+}
+
+/* Headings: balanced wrapping; sub-sections get more room above than below. */
+.invest-section :is(h2, h3, h4) {
+  text-wrap: balance;
+}
+.invest-section .invest-section {
+  margin-top: var(--space-4);
+}
+
+/* Tables and charts inside prose: break out of the 65ch cap to the full column, in the UI font. */
+.invest-prose .invest-wide {
+  width: min(688px, calc(100vw - 2 * var(--space-4)));
+  margin: var(--space-4) 0;
+  font-family: var(--default-font-family);
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+}
