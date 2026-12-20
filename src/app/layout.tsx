@@ -1,6 +1,7 @@
 import { Metadata, Viewport } from "next";
 
 import "@radix-ui/themes/styles.css";
+import "./globals.css";
 import { Theme } from "@radix-ui/themes";
 import { ThemeProvider } from "next-themes";
 
@@ -13,6 +14,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   width: "device-width",
+  // Browser toolbar colour, matching the page background in each system colour scheme.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
 };
 
 export default function RootLayout({
