@@ -475,6 +475,22 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
         },
       ],
     },
+    {
+      id: "other-habits",
+      title: "Other financial habits I recommend",
+      children: [
+        {
+          id: 'concessionals',
+          title: '(Australia) Max out concessional contributions, and do it now',
+          body: <>
+          </>
+        },
+        {
+          id: 'arb',
+          title: 'Credit arbitrage (borrow from yourself)',
+        }
+      ]
+    },
     ...(older.length > 0
       ? [
           {
