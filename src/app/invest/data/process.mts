@@ -5,6 +5,7 @@
  *
  * Inputs (gitignored, never published):
  *   inputs/cfs.html                                     CFS FirstChoice super -> Investments page
+ *   inputs/aware.html                                   Aware Super member home page (optional)
  *   inputs/sharesight.htm                               Sharesight portfolio overview (AU$ view)
  *   inputs/shareworks_files/userEsoapAccountSummary.html Shareworks "Stock Options and Awards" iframe
  *   inputs/cash_accounts.json                           [{ "name": "...", "amount_aud": 123 }] (optional)
@@ -35,6 +36,7 @@ const FILES = {
   sharesight: join(INPUTS, "sharesight.htm"),
   shareworks: join(INPUTS, "shareworks_files", "userEsoapAccountSummary.html"),
   cash: join(INPUTS, "cash_accounts.json"),
+  aware: join(INPUTS, "aware.html"),
   funds: join(here, "funds.json"),
 };
 
@@ -202,6 +204,38 @@ function readSharesight(): { holdings: RawHolding[]; source: SourceInfo } {
   return { holdings, source: { platform: "Sharesight", asAt: isoDate(asAt, "Sharesight") } };
 }
 
+function readAware(): { holdings: RawHolding[]; source: SourceInfo } | null {
+  if (!existsSync(FILES.aware)) return null;
+  const root = load(FILES.aware, "Aware");
+  const body = text(root);
+
+  const balance = body.match(/Your balance of (\$[\d,]+\.\d{2}) is invested in/)?.[1];
+  if (!balance) fail("Aware: couldn't find 'Your balance of $… is invested in'. Save the member home page.");
+
+  // The allocation chart's accessible label names each option and its balance:
+  // "The 0 series is a Bar chart representing International Shares.The data is as follows: the data for Investment balance is 1234.56, …"
+  const chart = root
+    .querySelectorAll("[aria-label]")
+    .map((el) => el.getAttribute("aria-label") ?? "")
+    .find((label) => label.includes("series is a Bar chart representing"));
+  if (!chart) fail("Aware: couldn't find the investment allocation chart");
+  const options = [...chart.matchAll(/series is a Bar chart representing ([^.]+)\.\s*The data is as follows: the data for Investment balance is ([\d.]+)/g)];
+  if (options.length === 0) fail("Aware: couldn't read any investment options from the allocation chart");
+
+  const holdings: RawHolding[] = options.map(([, name, value]) => ({
+    name: name.trim(),
+    ticker: null,
+    platform: "Aware Super",
+    category: "super",
+    valueAud: num(value, `Aware ${name} balance`),
+  }));
+  assertClose(holdings.reduce((s, h) => s + h.valueAud, 0), num(balance, "Aware balance"), "Aware");
+
+  const asAt = body.match(/as of (\d{1,2} [A-Za-z]{3,9}),? (\d{4})/);
+  if (!asAt) fail("Aware: couldn't find the 'as of' date under the balance");
+  return { holdings, source: { platform: "Aware Super", asAt: isoDate(`${asAt[1]} ${asAt[2]}`, "Aware") } };
+}
+
 function readCash(): { holdings: RawHolding[]; source: SourceInfo } | null {
   if (!existsSync(FILES.cash)) return null;
   let accounts: unknown;
@@ -336,10 +370,18 @@ function build(): Snapshot {
   const sharesight = readSharesight();
   sharesight.holdings = officialNames(sharesight.holdings);
   const shareworks = readShareworks();
+  const aware = readAware();
+  if (!aware) console.warn("! No inputs/aware.html, leaving Aware super out");
   const cash = readCash();
   if (!cash) console.warn("! No inputs/cash_accounts.json, leaving cash out");
 
-  const raw = [...sharesight.holdings, ...cfs.holdings, ...shareworks.holdings, ...(cash?.holdings ?? [])];
+  const raw = [
+    ...sharesight.holdings,
+    ...cfs.holdings,
+    ...(aware?.holdings ?? []),
+    ...shareworks.holdings,
+    ...(cash?.holdings ?? []),
+  ];
   const owned = raw.filter((h) => !CATEGORY_META[h.category].unvested);
 
   const ofTotal = percentages(raw.map((h) => h.valueAud));
@@ -349,7 +391,7 @@ function build(): Snapshot {
     const meta = CATEGORY_META[h.category];
     const ownedIndex = owned.indexOf(h);
     return {
-      id: slug(`${h.category}-${h.ticker ?? h.name}`),
+      id: slug(`${h.category}-${h.platform}-${h.ticker ?? h.name}`),
       name: h.name,
       ticker: h.ticker,
       platform: h.platform,
@@ -376,7 +418,13 @@ function build(): Snapshot {
     })
     .filter((c): c is CategorySummary => c !== null);
 
-  const sources = [sharesight.source, cfs.source, shareworks.source, ...(cash ? [cash.source] : [])];
+  const sources = [
+    sharesight.source,
+    cfs.source,
+    ...(aware ? [aware.source] : []),
+    shareworks.source,
+    ...(cash ? [cash.source] : []),
+  ];
   return {
     date: sources.map((s) => s.asAt).sort().at(-1)!,
     sources,

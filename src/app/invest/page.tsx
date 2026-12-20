@@ -11,6 +11,7 @@ import {
   Text,
 } from "@radix-ui/themes";
 
+import { InfoPopover } from "@/components/InfoPopover";
 import { PassageLink } from "@/components/PassageLink";
 import { snapshots } from "./data/outputs";
 import { Cite, SourceList } from "./sources";
@@ -179,17 +180,27 @@ function HoldingsTable({ snapshot }: { snapshot: Snapshot }) {
   );
 }
 
+/** Notes shown in an ⓘ popover next to a platform's name in the holdings table. */
+const PLATFORM_NOTES: Record<string, string> = {
+  "Aware Super":
+    "Regulations regarding the transfer of New Zealand KiwiSaver funds to Australia mean a small, fixed amount of my super is with Aware",
+};
+
 function HoldingRow({ holding: h }: { holding: Holding }) {
+  const note = PLATFORM_NOTES[h.platform];
   return (
     <Table.Row>
       <Table.Cell>
         <Box pl="5">
           <Text as="div">{h.name}</Text>
-          <Text as="div" size="1" color="gray">
-            {[h.ticker?.replace(":", " · "), h.platform]
-              .filter(Boolean)
-              .join(" — ")}
-          </Text>
+          <Flex align="center" gap="1">
+            <Text size="1" color="gray">
+              {[h.ticker?.replace(":", " · "), h.platform]
+                .filter(Boolean)
+                .join(" — ")}
+            </Text>
+            {note && <InfoPopover label={`About ${h.platform}`}>{note}</InfoPopover>}
+          </Flex>
         </Box>
       </Table.Cell>
       <Table.Cell justify="end">{pct(h.pctOfTotal)}</Table.Cell>

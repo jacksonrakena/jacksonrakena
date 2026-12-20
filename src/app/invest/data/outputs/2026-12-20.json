@@ -10,6 +10,10 @@
       "asAt": "2026-12-17"
     },
     {
+      "platform": "Aware Super",
+      "asAt": "2026-12-17"
+    },
+    {
       "platform": "Shareworks",
       "asAt": "2026-12-20"
     },
@@ -23,97 +27,119 @@
       "category": "brokerage",
       "label": "Brokerage",
       "access": "Liquid",
-      "pctOfTotal": 51.32,
-      "pctOfOwned": 78.1
+      "pctOfTotal": 49.56,
+      "pctOfOwned": 74.11
     },
     {
       "category": "super",
       "label": "Superannuation",
       "access": "Preserved until retirement",
-      "pctOfTotal": 14.18,
-      "pctOfOwned": 21.59
+      "pctOfTotal": 17.12,
+      "pctOfOwned": 25.6
     },
     {
       "category": "rsu",
       "label": "Unvested RSUs",
       "access": "Vests over time, subject to employment",
-      "pctOfTotal": 34.3,
+      "pctOfTotal": 33.13,
       "pctOfOwned": null
     },
     {
       "category": "cash",
       "label": "Cash",
       "access": "Liquid",
-      "pctOfTotal": 0.2,
-      "pctOfOwned": 0.31
+      "pctOfTotal": 0.19,
+      "pctOfOwned": 0.29
     }
   ],
   "holdings": [
     {
-      "id": "brokerage-ggbl-asx",
+      "id": "brokerage-sharesight-ggbl-asx",
       "name": "Betashares Wealth Builder Global Shares Geared (30-40% LVR) Complex ETF",
       "ticker": "GGBL:ASX",
       "platform": "Sharesight",
       "category": "brokerage",
       "restricted": false,
       "unvested": false,
-      "pctOfTotal": 25.88,
-      "pctOfOwned": 39.38
+      "pctOfTotal": 24.99,
+      "pctOfOwned": 37.37
     },
     {
-      "id": "brokerage-ghhf-asx",
+      "id": "brokerage-sharesight-ghhf-asx",
       "name": "Betashares Wealth Builder Diversified All Growth Geared (30-40% LVR) Complex ETF",
       "ticker": "GHHF:ASX",
       "platform": "Sharesight",
       "category": "brokerage",
       "restricted": false,
       "unvested": false,
-      "pctOfTotal": 25.44,
-      "pctOfOwned": 38.72
+      "pctOfTotal": 24.57,
+      "pctOfOwned": 36.74
     },
     {
-      "id": "super-cfs-geared-index-global-share",
+      "id": "super-colonial-first-state-cfs-geared-index-global-share",
       "name": "CFS Geared Index Global Share",
       "ticker": null,
       "platform": "Colonial First State",
       "category": "super",
       "restricted": true,
       "unvested": false,
-      "pctOfTotal": 11.53,
-      "pctOfOwned": 17.55
+      "pctOfTotal": 11.14,
+      "pctOfOwned": 16.65
     },
     {
-      "id": "super-cfs-geared-index-aust-share",
+      "id": "super-colonial-first-state-cfs-geared-index-aust-share",
       "name": "CFS Geared Index Aust Share",
       "ticker": null,
       "platform": "Colonial First State",
       "category": "super",
       "restricted": true,
       "unvested": false,
-      "pctOfTotal": 2.65,
-      "pctOfOwned": 4.04
+      "pctOfTotal": 2.56,
+      "pctOfOwned": 3.83
     },
     {
-      "id": "rsu-team-nasdaq",
+      "id": "super-aware-super-international-shares",
+      "name": "International Shares",
+      "ticker": null,
+      "platform": "Aware Super",
+      "category": "super",
+      "restricted": true,
+      "unvested": false,
+      "pctOfTotal": 2.4,
+      "pctOfOwned": 3.59
+    },
+    {
+      "id": "super-aware-super-australian-shares",
+      "name": "Australian Shares",
+      "ticker": null,
+      "platform": "Aware Super",
+      "category": "super",
+      "restricted": true,
+      "unvested": false,
+      "pctOfTotal": 1.02,
+      "pctOfOwned": 1.53
+    },
+    {
+      "id": "rsu-shareworks-team-nasdaq",
       "name": "Atlassian Corporation",
       "ticker": "TEAM:NASDAQ",
       "platform": "Shareworks",
       "category": "rsu",
       "restricted": true,
       "unvested": true,
-      "pctOfTotal": 34.3,
+      "pctOfTotal": 33.13,
       "pctOfOwned": null
     },
     {
-      "id": "cash-anz-plus-cash",
+      "id": "cash-cash-account-anz-plus-cash",
       "name": "ANZ Plus - Cash",
       "ticker": null,
       "platform": "Cash account",
       "category": "cash",
       "restricted": false,
       "unvested": false,
-      "pctOfTotal": 0.2,
-      "pctOfOwned": 0.31
+      "pctOfTotal": 0.19,
+      "pctOfOwned": 0.29
     }
   ],
   "brokerageRegions": {
