@@ -14,6 +14,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   width: "device-width",
+  // Lets the browser paint its loading canvas dark for dark-mode visitors, before any CSS arrives.
+  colorScheme: "light dark",
   // Browser toolbar colour, matching the page background in each system colour scheme.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },

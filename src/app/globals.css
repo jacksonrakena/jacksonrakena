@@ -2,10 +2,20 @@
  * Radix paints the page background on its own wrapper, leaving <html> transparent. Mobile Safari
  * tints its toolbars (and overscroll) from the root background, so without this it falls back to
  * pure black in dark mode. These match the Radix wrapper's --color-background in each mode.
+ *
+ * Until next-themes' script adds the .light/.dark class, follow the system setting, so a dark-mode
+ * visitor never sees a white frame while the page loads.
  */
 html {
   background-color: #ffffff;
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    background-color: #111113;
+    background-color: color(display-p3 0.067 0.067 0.074);
+    color-scheme: dark;
+  }
 }
 html.dark {
   background-color: #111113;
