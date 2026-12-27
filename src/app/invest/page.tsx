@@ -15,6 +15,8 @@ import { InfoPopover } from "@/components/InfoPopover";
 import { PassageLink } from "@/components/PassageLink";
 import { snapshots } from "./data/outputs";
 import { Cite, SourceList } from "./sources";
+import { ConcessionalTable } from "./ConcessionalTable";
+import { FundMixTable } from "./FundMixTable";
 import { GearingTable } from "./GearingTable";
 import type {
   Category,
@@ -405,6 +407,13 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
           them recommended all over the Internet and in professional financial advice.
         </p>
       </>,
+      children: [
+        {
+          id: 'index-funds-risk',
+          title: 'Structural and lateral risk',
+          body: <></>
+        }
+      ]
     },
     {
       id: "gearing",
@@ -455,7 +464,22 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
       children: [
         {
           id: 'gearing-recycling',
-          title: 'A quick note on geared ETFs and internal income offsets'
+          title: 'A quick note on geared ETFs and internal income offsets',
+          body: <>
+            <p>
+              There is a unique benefit with gearing specifically Australian shares (so <Link href="https://www.betashares.com.au/fund/australia-200-geared-etf/">G200</Link> or the ~40% component of <Link href="https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/" target="_blank" rel="noreferrer">GHHF</Link>).
+              Because you own both the regular share and the additional shares purchased with leverage, you are also entitled to the dividends of the geared shares.
+            </p>
+            <p>
+              Australian shares are known globally as dividend (distribution) kings, due to a number of factors (i.e. the franking credit, heavy concentration of cashflow-heavy banks and miners, and some others).
+              The ASX 200 averages 3.4-3.6% in the last few years compared to around 1.4% on the S&amp;P 500.
+            </p>
+            <p>
+              Funds like GHHF and G200 pay out relatively low distribution yields compared to their underlying (1.2-2% p.a.),
+              but this is because the fund internally recycles the distributions to pay interest (on the leverage) and fees.
+              This sounds like a con but is actually a massive plus; because you get to avoid paying high income tax on the distributions.
+            </p>
+          </>
         }
       ]
     },
@@ -466,12 +490,31 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
         {
           id: "australia-hedge",
           title: "Australia as a hedge against the US",
-          body: <>{/* Your writing */}</>,
+          body: <>
+            <p>Australian shares aren't a hedge against the US stock market, but they are useful as part of a globally diversified strategy.</p>
+            <p>The ASX 200 is composed of different leading markets (finance &amp; materials) with little tech while the S&amp;P 500 is dominated by tech.</p>
+            <p>The Australian economy is heavily interlinked with China and Southeast Asia and so can sometimes most out of cycle with the US economy. For example, Australia (and trading partners in Asia) fared relatively well during the GFC while the rest of the West cratered.</p>
+            <p>There are a few more advantages that have been discussed in other sections in this page, but the franking credit is a significant one. This can reduce your taxable income.</p>
+          </>,
         },
         {
           id: "ghhf-ggbl-split",
           title: "Why 50/50 GHHF/GGBL?",
-          body: <>{/* Your writing */}</>,
+          body: (
+            <>
+              <p>I like to mix GHHF and GGBL to achieve my target Australian share exposure. Owing to its slower price growth over the last 10 years, I prefer to reduce
+                my Australian exposure well below the 38% that GHHF runs with. By splitting purchases 50/50, I can reduce my exposure down to ~20%:</p>
+              <FundMixTable />
+              <p>
+                Note that my Australian share allocation is entirely arbitrary and is just a random number I picked based on my assessment of the market. It
+                is influenced by a few factors (mostly share price growth as mentioned earlier), but also the fact that my job is in Australia; so I consider my employment
+                part of my total &quot;exposure&quot;.
+              </p>
+              <p>
+                Betashares most likely picked the 38% figure based on historical performance and the benefit of franking &amp; distribution recycling.
+              </p>
+            </>
+          ),
         },
       ],
     },
@@ -483,12 +526,19 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
           id: 'concessionals',
           title: '(Australia) Max out concessional contributions, and do it now',
           body: <>
+            <p>I highly recommend aggressively contributing to your super. You can get a 15% (30% with Division 293) tax rate
+              on these contributions instead of coughing up the 45% rate for the top income band.
+            </p>
+            <p>
+              You can later withdraw these contributions for your first home, so super is really just a tax-advantaged savings
+              account for most young Australians.
+            </p>
+            <p>
+              This table shows how much you could be getting ahead by every year:
+            </p>
+            <ConcessionalTable />
           </>
         },
-        {
-          id: 'arb',
-          title: 'Credit arbitrage (borrow from yourself)',
-        }
       ]
     },
     ...(older.length > 0
