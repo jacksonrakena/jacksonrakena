@@ -201,7 +201,9 @@ function HoldingRow({ holding: h }: { holding: Holding }) {
                 .filter(Boolean)
                 .join(" — ")}
             </Text>
-            {note && <InfoPopover label={`About ${h.platform}`}>{note}</InfoPopover>}
+            {note && (
+              <InfoPopover label={`About ${h.platform}`}>{note}</InfoPopover>
+            )}
           </Flex>
         </Box>
       </Table.Cell>
@@ -306,12 +308,15 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
         {
           id: "principles",
           title: "Principles",
-          body: (<>
-            <p>
-              I think it's good to know why you're investing, and understand what your goals and values are, that can help you
-              build confidence in your portfolio. Here's mine.
-            </p>
-          </>),
+          body: (
+            <>
+              <p>
+                I think it's good to know why you're investing, and understand
+                what your goals and values are, that can help you build
+                confidence in your portfolio. Here's mine.
+              </p>
+            </>
+          ),
           children: [
             {
               id: "long-time-horizon",
@@ -325,13 +330,18 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
                         3.15576e10,
                     )}
                     . That's relatively young in terms of life expectancy
-                    (although, given how stupid I can be, maybe it will be shorter
-                    than I expect). As such I want to invest for the long term.
+                    (although, given how stupid I can be, maybe it will be
+                    shorter than I expect). As such I want to invest for the
+                    long term.
                   </p>
                   <p>
-                    Perhaps this is too personal for here, but I am also concerned about the growing state of inequality in the world.
-                    While I want to see change, I know that the chances of one person (me) making that is low. So, knowing that, and hoping for change,
-                    I still want to prepare myself and my family for the consequences of that and make sure that they can live comfortably long after I am gone.
+                    Perhaps this is too personal for here, but I am also
+                    concerned about the growing state of inequality in the
+                    world. While I want to see change, I know that the chances
+                    of one person (me) making that is low. So, knowing that, and
+                    hoping for change, I still want to prepare myself and my
+                    family for the consequences of that and make sure that they
+                    can live comfortably long after I am gone.
                   </p>
                 </>
               ),
@@ -401,87 +411,157 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
     {
       id: "index-funds",
       title: "Index funds",
-      body: <>
-        <p>
-          The centrepiece of my investment strategy is index funds/ETFs. Most young people use these, and you'll see
-          them recommended all over the Internet and in professional financial advice.
-        </p>
-      </>,
+      body: (
+        <>
+          <p>
+            The centrepiece of my investment strategy is index funds/ETFs. Most
+            young people use these, and you'll see them recommended all over the
+            Internet and in professional financial advice.
+          </p>
+        </>
+      ),
       children: [
         {
-          id: 'index-funds-risk',
-          title: 'Structural and lateral risk',
-          body: <></>
-        }
-      ]
+          id: "index-funds-risk",
+          title: "Structural and lateral risk",
+          body: <></>,
+        },
+      ],
     },
     {
       id: "gearing",
       title: "Gearing (leverage)",
-      body: <>
-        <p>
-          Gearing is where my strategy differs from most.
-        </p>
-        <p>
-          All of my main investments (including Superannuation) are moderately geared. The frontrunners of the show, <Link href="https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/" target="_blank" rel="noreferrer">GHHF</Link> and <Link href="https://www.betashares.com.au/fund/global-shares-geared-etf/" target="_blank" rel="noreferrer">GGBL</Link> are
-          both internally geared, approximately 1.43x&ndash;1.67x exposure (30-40% loan-to-value ratio). My super products have an even higher ratio, roughly 2.22x (50-60% LVR).
-        </p>
-        <p>
-          Gearing plays in nicely to my investment values of <Link href="#long-time-horizon">Long time horizon</Link> and <Link href="#risk-on">Risk-on, eyes wide open</Link> and
-          supports higher gains in the long term.
-        </p>
-        <p>
-          There's a lot of really good literature, especially Australia-focused, on gearing. Some of my favourites are from Passive Investing Australia on GHHF specifically<Cite id="piaGhhf" /> and Morningstar on geared ETFs more generally<Cite id="morningstarEtf" />.
-          You should do your own research on this and consider whether it's right for you.
-        </p>
-        <p>
-          But I think a lot of young, ambitious, risk-on investors are missing out because gearing is somewhat of a taboo in Australia.
-          This is interesting, because, for instance, it's very normalised to buy a house, sometimes with insane leverage. Most young Australians will buy a house with a 20% deposit or less.
-          A 20% deposit means you have a LVR of 80% - or, in other terms - you are 5x geared on your deposit.
-          Some that buy with the <Link href="https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme">Australian Government 5% Deposit Scheme</Link> would, as the title suggests, place a 5% deposit - that is <strong>20x geared!</strong>
-        </p>
-        <p>
-          To me, this is a little puzzling. We normalise 95% leverage on a house, which is in one single property market, but even moderate leverage (30%) is relatively taboo, even when that
-          leverage is invested in a highly diversified product like an all-world ETF.
-        </p>
-        <p>
-          Of course, I think more young people getting into a home is a good thing.
-          But, for illustration, here is a table that shows, with different gearing ratios, what different underlying asset changes mean for your total wealth:
-        </p>
-        <GearingTable />
-        <p>
-          With a 5% deposit (95% LVR), <b>just a -5% change in the value of your home</b> is enough to push you into negative equity.
-        </p>
-        <p>
-          Of course, with houses, the governments of Australia and New Zealand would (a) not let a total crash happen, and (b) not let the banks margin call you and seize the house.
-          Generally, price declines (even on heavily geared mortgage holders) are not a concern, unless you are forced to sell; perhaps by divorce or extenuating circumstances.
-          In the instance that you <i>are</i> forced to sell, though, the circumstances can be truly disastrous, especially for very-high-leverage borrowers.
-        </p>
-        <p>
-          Many can end up in negative equity &mdash; in New Zealand English, in debt to the bank with no house to show for it &mdash; which could ruin your life.
-        </p>
-      </>,
+      body: (
+        <>
+          <p>Gearing is where my strategy differs from most.</p>
+          <p>
+            All of my main investments (including Superannuation) are moderately
+            geared. The frontrunners of the show,{" "}
+            <Link
+              href="https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GHHF
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="https://www.betashares.com.au/fund/global-shares-geared-etf/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GGBL
+            </Link>{" "}
+            are both internally geared, approximately 1.43x&ndash;1.67x exposure
+            (30-40% loan-to-value ratio). My super products have an even higher
+            ratio, roughly 2.22x (50-60% LVR).
+          </p>
+          <p>
+            Gearing plays in nicely to my investment values of{" "}
+            <Link href="#long-time-horizon">Long time horizon</Link> and{" "}
+            <Link href="#risk-on">Risk-on, eyes wide open</Link> and supports
+            higher gains in the long term.
+          </p>
+          <p>
+            There's a lot of really good literature, especially
+            Australia-focused, on gearing. Some of my favourites are from
+            Passive Investing Australia on GHHF specifically
+            <Cite id="piaGhhf" /> and Morningstar on geared ETFs more generally
+            <Cite id="morningstarEtf" />. You should do your own research on
+            this and consider whether it's right for you.
+          </p>
+          <p>
+            But I think a lot of young, ambitious, risk-on investors are missing
+            out because gearing is somewhat of a taboo in Australia. This is
+            interesting, because, for instance, it's very normalised to buy a
+            house, sometimes with insane leverage. Most young Australians will
+            buy a house with a 20% deposit or less. A 20% deposit means you have
+            a LVR of 80% - or, in other terms - you are 5x geared on your
+            deposit. Some that buy with the{" "}
+            <Link href="https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme">
+              Australian Government 5% Deposit Scheme
+            </Link>{" "}
+            would, as the title suggests, place a 5% deposit - that is{" "}
+            <strong>20x geared!</strong>
+          </p>
+          <p>
+            To me, this is a little puzzling. We normalise 95% leverage on a
+            house, which is in one single property market, but even moderate
+            leverage (30%) is relatively taboo, even when that leverage is
+            invested in a highly diversified product like an all-world ETF.
+          </p>
+          <p>
+            Of course, I think more young people getting into a home is a good
+            thing. But, for illustration, here is a table that shows, with
+            different gearing ratios, what different underlying asset changes
+            mean for your total wealth:
+          </p>
+          <GearingTable />
+          <p>
+            With a 5% deposit (95% LVR),{" "}
+            <b>just a -5% change in the value of your home</b> is enough to push
+            you into negative equity.
+          </p>
+          <p>
+            Of course, with houses, the governments of Australia and New Zealand
+            would (a) not let a total crash happen, and (b) not let the banks
+            margin call you and seize the house. Generally, price declines (even
+            on heavily geared mortgage holders) are not a concern, unless you
+            are forced to sell; perhaps by divorce or extenuating circumstances.
+            In the instance that you <i>are</i> forced to sell, though, the
+            circumstances can be truly disastrous, especially for
+            very-high-leverage borrowers.
+          </p>
+          <p>
+            Many can end up in negative equity &mdash; in New Zealand English,
+            in debt to the bank with no house to show for it &mdash; which could
+            ruin your life.
+          </p>
+        </>
+      ),
       children: [
         {
-          id: 'gearing-recycling',
-          title: 'A quick note on geared ETFs and internal income offsets',
-          body: <>
-            <p>
-              There is a unique benefit with gearing specifically Australian shares (so <Link href="https://www.betashares.com.au/fund/australia-200-geared-etf/">G200</Link> or the ~40% component of <Link href="https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/" target="_blank" rel="noreferrer">GHHF</Link>).
-              Because you own both the regular share and the additional shares purchased with leverage, you are also entitled to the dividends of the geared shares.
-            </p>
-            <p>
-              Australian shares are known globally as dividend (distribution) kings, due to a number of factors (i.e. the franking credit, heavy concentration of cashflow-heavy banks and miners, and some others).
-              The ASX 200 averages 3.4-3.6% in the last few years compared to around 1.4% on the S&amp;P 500.
-            </p>
-            <p>
-              Funds like GHHF and G200 pay out relatively low distribution yields compared to their underlying (1.2-2% p.a.),
-              but this is because the fund internally recycles the distributions to pay interest (on the leverage) and fees.
-              This sounds like a con but is actually a massive plus; because you get to avoid paying high income tax on the distributions.
-            </p>
-          </>
-        }
-      ]
+          id: "gearing-recycling",
+          title: "A quick note on geared ETFs and internal income offsets",
+          body: (
+            <>
+              <p>
+                There is a unique benefit with gearing specifically Australian
+                shares (so{" "}
+                <Link href="https://www.betashares.com.au/fund/australia-200-geared-etf/">
+                  G200
+                </Link>{" "}
+                or the ~40% component of{" "}
+                <Link
+                  href="https://www.betashares.com.au/fund/diversified-all-growth-geared-etf/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GHHF
+                </Link>
+                ). Because you own both the regular share and the additional
+                shares purchased with leverage, you are also entitled to the
+                dividends of the geared shares.
+              </p>
+              <p>
+                Australian shares are known globally as dividend (distribution)
+                kings, due to a number of factors (i.e. the franking credit,
+                heavy concentration of cashflow-heavy banks and miners, and some
+                others). The ASX 200 averages 3.4-3.6% in the last few years
+                compared to around 1.4% on the S&amp;P 500.
+              </p>
+              <p>
+                Funds like GHHF and G200 pay out relatively low distribution
+                yields compared to their underlying (1.2-2% p.a.), but this is
+                because the fund internally recycles the distributions to pay
+                interest (on the leverage) and fees. This sounds like a con but
+                is actually a massive plus; because you get to avoid paying high
+                income tax on the distributions.
+              </p>
+            </>
+          ),
+        },
+      ],
     },
     {
       id: "regional-allocation",
@@ -490,28 +570,57 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
         {
           id: "australia-hedge",
           title: "Australia as a hedge against the US",
-          body: <>
-            <p>Australian shares aren't a hedge against the US stock market, but they are useful as part of a globally diversified strategy.</p>
-            <p>The ASX 200 is composed of different leading markets (finance &amp; materials) with little tech while the S&amp;P 500 is dominated by tech.</p>
-            <p>The Australian economy is heavily interlinked with China and Southeast Asia and so can sometimes move out of cycle with the US economy. For example, Australia (and trading partners in Asia) fared relatively well during the GFC while the rest of the West cratered.</p>
-            <p>There are a few more advantages that have been discussed in other sections in this page, but the franking credit is a significant one. This can reduce your taxable income.</p>
-          </>,
+          body: (
+            <>
+              <p>
+                Australian shares aren't a hedge against the US stock market,
+                but they are useful as part of a globally diversified strategy.
+              </p>
+              <p>
+                The ASX 200 is composed of different leading markets (finance
+                &amp; materials) with little tech while the S&amp;P 500 is
+                dominated by tech.
+              </p>
+              <p>
+                The Australian economy is heavily interlinked with China and
+                Southeast Asia and so can sometimes move out of cycle with the
+                US economy. For example, Australia (and trading partners in
+                Asia) fared relatively well during the GFC while the rest of the
+                West cratered.
+              </p>
+              <p>
+                There are a few more advantages that have been discussed in
+                other sections in this page, but the franking credit is a
+                significant one. This can reduce your taxable income.
+              </p>
+            </>
+          ),
         },
         {
           id: "ghhf-ggbl-split",
           title: "Why 50/50 GHHF/GGBL?",
           body: (
             <>
-              <p>I like to mix GHHF and GGBL to achieve my target Australian share exposure. Owing to its slower price growth over the last 10 years, I prefer to reduce
-                my Australian exposure well below the 38% that GHHF runs with. By splitting purchases 50/50, I can reduce my exposure down to ~20%:</p>
+              <p>
+                I like to mix GHHF and GGBL to achieve my target Australian
+                share exposure. Owing to its slower price growth over the last
+                10 years, I prefer to reduce my Australian exposure well below
+                the 38% that GHHF runs with. By splitting purchases 50/50, I can
+                reduce my exposure down to ~20%:
+              </p>
               <FundMixTable />
               <p>
-                Note that my Australian share allocation is entirely arbitrary and is just a random number I picked based on my assessment of the market. It
-                is influenced by a few factors (mostly share price growth as mentioned earlier), but also the fact that my job is in Australia; so I consider my employment
-                part of my total &quot;exposure&quot;.
+                Note that my Australian share allocation is entirely arbitrary
+                and is just a random number I picked based on my assessment of
+                the market. It is influenced by a few factors (mostly share
+                price growth as mentioned earlier), but also the fact that my
+                job is in Australia; so I consider my employment part of my
+                total &quot;exposure&quot;.
               </p>
               <p>
-                Betashares most likely picked the 38% figure based on historical performance and the benefit of franking &amp; distribution recycling.
+                Betashares most likely picked the 38% figure based on historical
+                performance and the benefit of franking &amp; distribution
+                recycling.
               </p>
             </>
           ),
@@ -523,23 +632,31 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
       title: "Other financial habits I recommend",
       children: [
         {
-          id: 'concessionals',
-          title: '(Australia) Max out concessional contributions, and do it now',
-          body: <>
-            <p>I highly recommend aggressively contributing to your super. You can get a 15% (30% with Division 293) tax rate
-              on these contributions instead of coughing up the 45% rate for the top income band.
-            </p>
-            <p>
-              You can later withdraw these contributions for your first home, so super is really just a tax-advantaged savings
-              account for most young Australians.
-            </p>
-            <p>
-              This table shows how much you could be getting ahead by every year:
-            </p>
-            <ConcessionalTable />
-          </>
+          id: "concessionals",
+          title:
+            "(Australia) Max out concessional contributions, and do it now",
+          body: (
+            <>
+              <p>
+                I highly recommend aggressively contributing to your super. You
+                can get a 15% (30% with Division 293) tax rate on these
+                contributions instead of coughing up the 45% rate for the top
+                income band.
+              </p>
+              <p>
+                You can later withdraw these contributions for your first home,
+                so super is really just a tax-advantaged savings account for
+                most young Australians.
+              </p>
+              <p>
+                This table shows how much you could be getting ahead by every
+                year:
+              </p>
+              <ConcessionalTable />
+            </>
+          ),
         },
-      ]
+      ],
     },
     ...(older.length > 0
       ? [
@@ -573,7 +690,13 @@ function Section({ entry, level }: { entry: Entry; level: 2 | 3 | 4 }) {
           {entry.title}
         </Heading>
         {entry.body && (
-          <div className={entry.data ? "invest-section-body" : "invest-section-body invest-prose"}>
+          <div
+            className={
+              entry.data
+                ? "invest-section-body"
+                : "invest-section-body invest-prose"
+            }
+          >
             {entry.body}
           </div>
         )}
@@ -686,7 +809,8 @@ export default function Invest() {
           </li>
           <li id="fn-3">
             <Text size="1" color="gray">
-              This page will update over time as my investments and ideas change.
+              This page will update over time as my investments and ideas
+              change.
             </Text>
           </li>
         </ol>
