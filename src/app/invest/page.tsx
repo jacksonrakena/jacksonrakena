@@ -493,7 +493,7 @@ function outline(latest: Snapshot | undefined, older: Snapshot[]): Entry[] {
           body: <>
             <p>Australian shares aren't a hedge against the US stock market, but they are useful as part of a globally diversified strategy.</p>
             <p>The ASX 200 is composed of different leading markets (finance &amp; materials) with little tech while the S&amp;P 500 is dominated by tech.</p>
-            <p>The Australian economy is heavily interlinked with China and Southeast Asia and so can sometimes most out of cycle with the US economy. For example, Australia (and trading partners in Asia) fared relatively well during the GFC while the rest of the West cratered.</p>
+            <p>The Australian economy is heavily interlinked with China and Southeast Asia and so can sometimes move out of cycle with the US economy. For example, Australia (and trading partners in Asia) fared relatively well during the GFC while the rest of the West cratered.</p>
             <p>There are a few more advantages that have been discussed in other sections in this page, but the franking credit is a significant one. This can reduce your taxable income.</p>
           </>,
         },
